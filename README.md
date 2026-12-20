@@ -1,8 +1,9 @@
 # PrePreTrainingSources
 
 Standalone data generators for pre-pretraining experiments. Each file runs independently
-with Python 3.9+ and uses only the standard library. No model, network access, shared
-helper module or external dataset is needed for the default synthetic modes.
+with Python 3.9+. The A–D generators use only the standard library; the NCA baseline
+requires NumPy. No model, network access, shared helper module or external dataset
+is needed for the default synthetic modes.
 
 ## Run
 
@@ -12,7 +13,7 @@ python A_transactional_state/sqlite_transactions.py \
   --seed 42 --output transactions.jsonl
 ```
 
-All scripts support:
+All A–D scripts support:
 
 - `--num-samples`: number of documents (default 100).
 - `--min-depth`, `--max-depth`: inclusive uniform range (default 1–8).
@@ -51,6 +52,13 @@ reserve distinct depth ranges, generators or input repositories/pages for evalua
 | | recursive_calls.py | Nested calls below root | Call/return trace with actual recursive evaluation (max 500) |
 | | sorting_traces.py | Number of input elements | Actual insertion-sort intermediate states |
 | | python_execution.py | Number of loop iterations | Actual Python call, line and return events of a fixed generated program |
+
+## Published baselines
+
+See [baseline/README.md](baseline/README.md) for standalone implementations of
+Hu et al.'s k-Shuffle Dyck (ACL 2025) and Lee et al.'s neural cellular automata
+(2026), including paper settings, native token IDs and differences from upstream.
+The NCA generator uses NumPy; the other generators remain standard-library only.
 
 ## Real revision histories (optional)
 
